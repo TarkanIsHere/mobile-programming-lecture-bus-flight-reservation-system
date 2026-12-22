@@ -1,0 +1,52 @@
+# Private documents and filenames containing student IDs
+/local-only/
+*.[pP][dD][fF]
+*.[dD][oO][cC]
+*.[dD][oO][cC][xX]
+*.[pP][pP][tT][xX]
+*.[zZ][iI][pP]
+*[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*
+
+# Local configuration and signing credentials
+.env
+.env.*
+!.env.example
+local.properties
+application-local.*
+application-*.local.*
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+
+# Android, Gradle and JVM build products
+.gradle/
+.kotlin/
+build/
+out/
+target/
+captures/
+.cxx/
+.externalNativeBuild/
+*.apk
+*.aab
+*.class
+*.log
+*.hprof
+*.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+/backend/HELP.md
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/

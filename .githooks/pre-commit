@@ -1,0 +1,17 @@
+#!/bin/sh
+# Check the index so partially staged changes are handled correctly.
+set -eu
+export LC_ALL=C
+if git -c core.quotePath=false ls-files | grep -Eiq '(^local-only/|[0-9]{10,}|\.(pdf|docx?|pptx|zip)$)'; then
+    echo 'Commit blocked: a private document or numeric ID appears in a path.' >&2
+    exit 1
+fi
+
+if git grep --cached -IqE '[0-9]{10,}' -- .; then
+    echo 'Commit blocked: check these files for student IDs.' >&2
+    git grep --cached -IlE '[0-9]{10,}' -- . >&2
+    exit 1
+else
+    result=$?
+    [ "$result" -eq 1 ] || exit "$result"
+fi
